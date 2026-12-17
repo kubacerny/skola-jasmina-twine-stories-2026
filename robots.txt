@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://twinestories2026.skolajasmina.cz/sitemap.xml

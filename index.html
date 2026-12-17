@@ -1,0 +1,655 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Interaktivní vyprávěcí hry vytvořené žáky školy Jasmína v roce 2026.">
+  <title>Interaktivní vyprávěcí hry 2026 | Škola Jasmína</title>
+  <link rel="canonical" href="https://twinestories2026.skolajasmina.cz/">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#6c4bd8">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="cs_CZ">
+  <meta property="og:site_name" content="Škola Jasmína">
+  <meta property="og:title" content="Interaktivní vyprávěcí hry 2026 | Škola Jasmína">
+  <meta property="og:description" content="Interaktivní vyprávěcí hry vytvořené žáky školy Jasmína v roce 2026.">
+  <meta property="og:url" content="https://twinestories2026.skolajasmina.cz/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Interaktivní vyprávěcí hry 2026 | Škola Jasmína">
+  <meta name="twitter:description" content="Interaktivní vyprávěcí hry vytvořené žáky školy Jasmína v roce 2026.">
+  <style>
+    :root {
+      --ink: #231942;
+      --paper: #fffaf0;
+      --purple: #6c4bd8;
+      --purple-dark: #4c2aa8;
+      --coral: #ff765f;
+      --yellow: #ffd85a;
+      --green: #9ddd76;
+      --blue: #8bd7ed;
+      --shadow: 0 16px 0 rgba(35, 25, 66, .12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background-color: var(--paper);
+      background-image:
+        radial-gradient(circle at 10px 10px, rgba(35, 25, 66, .045) 1.5px, transparent 1.6px);
+      background-size: 26px 26px;
+      font-family: "Trebuchet MS", "Avenir Next", Avenir, sans-serif;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .hero {
+      position: relative;
+      isolation: isolate;
+      min-height: 530px;
+      overflow: hidden;
+      padding: 34px 24px 88px;
+      background: var(--purple);
+      color: #fff;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      z-index: -2;
+      inset: 0;
+      background:
+        radial-gradient(circle at 14% 22%, var(--yellow) 0 6px, transparent 7px),
+        radial-gradient(circle at 85% 30%, var(--coral) 0 9px, transparent 10px),
+        linear-gradient(135deg, rgba(255, 255, 255, .07) 25%, transparent 25%) 0 0 / 54px 54px;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      width: 320px;
+      height: 320px;
+      right: -90px;
+      bottom: -150px;
+      border: 48px solid var(--coral);
+      border-radius: 50%;
+      transform: rotate(-18deg);
+      opacity: .85;
+    }
+
+    .year {
+      position: absolute;
+      right: max(4vw, 24px);
+      top: 22px;
+      z-index: -1;
+      color: rgba(255, 255, 255, .1);
+      font-family: Impact, "Arial Black", sans-serif;
+      font-size: clamp(9rem, 23vw, 21rem);
+      font-weight: 900;
+      letter-spacing: -.05em;
+      line-height: .9;
+      user-select: none;
+    }
+
+    .topbar,
+    .hero-content,
+    .games,
+    .footer-inner {
+      width: min(1160px, 100%);
+      margin-inline: auto;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: #fff;
+      font-size: .9rem;
+      font-weight: 800;
+      letter-spacing: .11em;
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 43px;
+      height: 43px;
+      place-items: center;
+      border: 3px solid var(--ink);
+      border-radius: 13px 17px 11px 16px;
+      background: var(--yellow);
+      color: var(--ink);
+      font-size: 1.35rem;
+      transform: rotate(-5deg);
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+
+    .pill {
+      padding: 9px 15px;
+      border: 2px solid rgba(255, 255, 255, .42);
+      border-radius: 999px;
+      color: rgba(255, 255, 255, .92);
+      font-size: .82rem;
+      font-weight: 800;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+
+    .hero-content {
+      padding-top: clamp(70px, 10vw, 118px);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      margin: 0 0 15px;
+      padding: 8px 15px;
+      border: 2px solid var(--ink);
+      border-radius: 8px 13px 8px 14px;
+      background: var(--yellow);
+      color: var(--ink);
+      font-size: .84rem;
+      font-weight: 900;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      transform: rotate(-2deg);
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+
+    h1 {
+      max-width: 800px;
+      margin: 0;
+      font-size: clamp(3.25rem, 8vw, 7.4rem);
+      font-weight: 900;
+      letter-spacing: -.065em;
+      line-height: .9;
+      text-wrap: balance;
+    }
+
+    .hero-copy {
+      max-width: 650px;
+      margin: 26px 0 0;
+      color: rgba(255, 255, 255, .9);
+      font-size: clamp(1.05rem, 2vw, 1.28rem);
+      line-height: 1.6;
+    }
+
+    .hero-scroll {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin-top: 28px;
+      padding-bottom: 3px;
+      border-bottom: 3px solid var(--yellow);
+      color: #fff;
+      font-weight: 900;
+      text-decoration: none;
+    }
+
+    .hero-scroll span {
+      font-size: 1.35rem;
+      line-height: 1;
+    }
+
+    main {
+      padding: 0 24px 80px;
+    }
+
+    .games {
+      position: relative;
+      margin-top: -34px;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 24px;
+      padding: 24px 28px 22px;
+      border: 3px solid var(--ink);
+      border-radius: 22px 22px 17px 27px;
+      background: var(--yellow);
+      box-shadow: 8px 8px 0 var(--ink);
+      transform: rotate(.4deg);
+    }
+
+    .section-heading h2 {
+      margin: 0;
+      font-size: clamp(1.8rem, 4vw, 3.2rem);
+      letter-spacing: -.045em;
+      line-height: 1;
+    }
+
+    .section-heading p {
+      max-width: 355px;
+      margin: 0;
+      font-size: .95rem;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+
+    .game-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 25px;
+      padding-top: 12px;
+    }
+
+    .game-card {
+      display: flex;
+      min-width: 0;
+      flex-direction: column;
+      overflow: hidden;
+      border: 3px solid var(--ink);
+      border-radius: 24px 18px 27px 19px;
+      background: #fff;
+      box-shadow: var(--shadow);
+      transition: transform 180ms ease, box-shadow 180ms ease;
+    }
+
+    .game-card:nth-child(2n) {
+      border-radius: 17px 27px 19px 25px;
+      box-shadow: 0 16px 0 rgba(108, 75, 216, .15);
+    }
+
+    .game-card:hover {
+      transform: translateY(-8px) rotate(-.4deg);
+      box-shadow: 0 24px 0 rgba(35, 25, 66, .13);
+    }
+
+    .game-card:focus-within {
+      outline: 4px solid var(--coral);
+      outline-offset: 5px;
+    }
+
+    .cover {
+      position: relative;
+      height: 245px;
+      overflow: hidden;
+      border-bottom: 3px solid var(--ink);
+      background: var(--blue);
+    }
+
+    .cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 450ms ease;
+    }
+
+    .game-card:hover .cover img {
+      transform: scale(1.035);
+    }
+
+    .cover::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      box-shadow: inset 0 -24px 32px rgba(35, 25, 66, .08);
+    }
+
+    .cover-illustration {
+      display: grid;
+      place-items: center;
+      background:
+        linear-gradient(rgba(255, 255, 255, .18), rgba(255, 255, 255, .18)),
+        var(--blue);
+    }
+
+    .cover-illustration svg {
+      width: 88%;
+      height: 88%;
+    }
+
+    .cover-school {
+      background-color: var(--green);
+    }
+
+    .card-body {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      padding: 22px;
+    }
+
+    .card-number {
+      margin: 0 0 7px;
+      color: var(--purple);
+      font-size: .78rem;
+      font-weight: 900;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    .card-body h3 {
+      margin: 0 0 22px;
+      font-size: clamp(1.5rem, 2.6vw, 2rem);
+      letter-spacing: -.04em;
+      line-height: 1.05;
+    }
+
+    .play-button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 11px;
+      margin-top: auto;
+      padding: 14px 18px;
+      border: 3px solid var(--ink);
+      border-radius: 13px 17px 13px 16px;
+      background: var(--coral);
+      color: var(--ink);
+      font-size: .98rem;
+      font-weight: 900;
+      text-decoration: none;
+      box-shadow: 5px 5px 0 var(--ink);
+      transition: transform 150ms ease, box-shadow 150ms ease, background 150ms ease;
+    }
+
+    .play-button:hover {
+      background: var(--yellow);
+      box-shadow: 2px 2px 0 var(--ink);
+      transform: translate(3px, 3px);
+    }
+
+    .play-button svg {
+      width: 19px;
+      height: 19px;
+      flex: 0 0 auto;
+    }
+
+    footer {
+      border-top: 3px solid var(--ink);
+      background: var(--ink);
+      color: #fff;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 31px 24px 34px;
+    }
+
+    .footer-inner p {
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    .footer-note {
+      color: rgba(255, 255, 255, .68);
+      font-size: .88rem;
+      text-align: right;
+    }
+
+    .footer-note a {
+      color: #fff;
+      font-weight: 800;
+      text-decoration-color: var(--yellow);
+      text-decoration-thickness: 2px;
+      text-underline-offset: 4px;
+    }
+
+    .footer-note a:hover {
+      color: var(--yellow);
+    }
+
+    @media (max-width: 920px) {
+      .hero {
+        min-height: 500px;
+      }
+
+      .game-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .section-heading {
+        align-items: start;
+        flex-direction: column;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .hero {
+        min-height: 520px;
+        padding: 24px 18px 74px;
+      }
+
+      .pill {
+        display: none;
+      }
+
+      .brand {
+        font-size: .75rem;
+      }
+
+      h1 {
+        font-size: clamp(3.2rem, 17vw, 5rem);
+      }
+
+      main {
+        padding-inline: 16px;
+      }
+
+      .section-heading {
+        padding: 21px;
+      }
+
+      .game-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .cover {
+        height: 260px;
+      }
+
+      .footer-inner {
+        align-items: flex-start;
+        flex-direction: column;
+        padding-inline: 18px;
+      }
+
+      .footer-note {
+        text-align: left;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="year" aria-hidden="true">2026</div>
+    <nav class="topbar" aria-label="Hlavní navigace">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">J</span>
+        <span>Škola Jasmína</span>
+      </a>
+      <span class="pill">Programátorský workshop</span>
+    </nav>
+
+    <div class="hero-content" id="top">
+      <p class="eyebrow">Vyber příběh a rozhodni</p>
+      <h1>Interaktivní vyprávěcí hry 2026</h1>
+      <p class="hero-copy">tvořily žáci školy Jasmína v roce 2026 na programátorském workshopu s Honzou Jánským.</p>
+      <a class="hero-scroll" href="#hry">Vybrat si hru <span aria-hidden="true">↓</span></a>
+    </div>
+  </header>
+
+  <main>
+    <section class="games" id="hry" aria-labelledby="games-title">
+      <div class="section-heading">
+        <h2 id="games-title">Tvoje dobrodružství začíná.</h2>
+        <p>Sedm originálních příběhů. Sedm světů, které čekají na tvoje rozhodnutí.</p>
+      </div>
+
+      <div class="game-grid">
+        <article class="game-card">
+          <div class="cover">
+            <img src="TwineStories2026/CiriSeZtratila/ciri-01.jpg" alt="Kresba dívky a psa, ilustrace ke hře Ciri se ztratila" loading="eager">
+          </div>
+          <div class="card-body">
+            <p class="card-number">Hra 01</p>
+            <h3>Ciri se ztratila</h3>
+            <a class="play-button" href="TwineStories2026/CiriSeZtratila.html">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6a1 1 0 0 0 1.53.85l10.5-6.8a1 1 0 0 0 0-1.7L9.53 4.35A1 1 0 0 0 8 5.2Z"/></svg>
+              Zahrát si online
+            </a>
+          </div>
+        </article>
+
+        <article class="game-card">
+          <div class="cover">
+            <img src="TwineStories2026/DetektivkaUna/una-01.jpg" alt="Kresba detektivky Uny u záhadného pokladu" loading="eager">
+          </div>
+          <div class="card-body">
+            <p class="card-number">Hra 02</p>
+            <h3>Detektivka Una</h3>
+            <a class="play-button" href="TwineStories2026/DetektivkaUna.html">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6a1 1 0 0 0 1.53.85l10.5-6.8a1 1 0 0 0 0-1.7L9.53 4.35A1 1 0 0 0 8 5.2Z"/></svg>
+              Zahrát si online
+            </a>
+          </div>
+        </article>
+
+        <article class="game-card">
+          <div class="cover">
+            <img src="TwineStories2026/Jednorozci/jedn-01.jpg" alt="Kresba jednorožce v kouzelném městě" loading="lazy">
+          </div>
+          <div class="card-body">
+            <p class="card-number">Hra 03</p>
+            <h3>Jednorožci</h3>
+            <a class="play-button" href="TwineStories2026/Jednorozci.html">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6a1 1 0 0 0 1.53.85l10.5-6.8a1 1 0 0 0 0-1.7L9.53 4.35A1 1 0 0 0 8 5.2Z"/></svg>
+              Zahrát si online
+            </a>
+          </div>
+        </article>
+
+        <article class="game-card">
+          <div class="cover cover-illustration" role="img" aria-label="Barevná ilustrace Las Vegas s hotely a neonovými světly">
+            <svg viewBox="0 0 500 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M15 272h470" stroke="#231942" stroke-width="10" stroke-linecap="round"/>
+              <path d="M42 272V123h90v149M359 272V93h92v179M159 272V48h174v224" fill="#fffaf0" stroke="#231942" stroke-width="9" stroke-linejoin="round"/>
+              <path d="m149 51 95-36 100 36" fill="#ff765f" stroke="#231942" stroke-width="9" stroke-linejoin="round"/>
+              <g fill="#ffd85a" stroke="#231942" stroke-width="5">
+                <rect x="188" y="87" width="33" height="42" rx="4"/>
+                <rect x="268" y="87" width="33" height="42" rx="4"/>
+                <rect x="188" y="164" width="33" height="42" rx="4"/>
+                <rect x="268" y="164" width="33" height="42" rx="4"/>
+              </g>
+              <path d="M61 156h52M61 190h52M378 126h53M378 160h53M378 194h53" stroke="#6c4bd8" stroke-width="14" stroke-linecap="round"/>
+              <circle cx="245" cy="248" r="43" fill="#ff765f" stroke="#231942" stroke-width="8"/>
+              <path d="M235 224v48l39-24-39-24Z" fill="#fffaf0"/>
+              <path d="M27 70c29 22 44-28 70-5M391 48c24-20 39 6 61-16" fill="none" stroke="#fffaf0" stroke-width="9" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="card-body">
+            <p class="card-number">Hra 04</p>
+            <h3>Las Vegas</h3>
+            <a class="play-button" href="TwineStories2026/LasVegas.html">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6a1 1 0 0 0 1.53.85l10.5-6.8a1 1 0 0 0 0-1.7L9.53 4.35A1 1 0 0 0 8 5.2Z"/></svg>
+              Zahrát si online
+            </a>
+          </div>
+        </article>
+
+        <article class="game-card">
+          <div class="cover">
+            <img src="TwineStories2026/Singi/tuc-01.jpg" alt="Kresba tučňáka Singi s pytlem ryb" loading="lazy">
+          </div>
+          <div class="card-body">
+            <p class="card-number">Hra 05</p>
+            <h3>Tučňák Singi</h3>
+            <a class="play-button" href="TwineStories2026/Singi.html">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6a1 1 0 0 0 1.53.85l10.5-6.8a1 1 0 0 0 0-1.7L9.53 4.35A1 1 0 0 0 8 5.2Z"/></svg>
+              Zahrát si online
+            </a>
+          </div>
+        </article>
+
+        <article class="game-card">
+          <div class="cover cover-illustration cover-school" role="img" aria-label="Ilustrace školní budovy, knih a tužky">
+            <svg viewBox="0 0 500 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M22 271h456" stroke="#231942" stroke-width="10" stroke-linecap="round"/>
+              <path d="M121 270V110h258v160" fill="#fffaf0" stroke="#231942" stroke-width="9"/>
+              <path d="m101 112 149-90 149 90" fill="#ffd85a" stroke="#231942" stroke-width="9" stroke-linejoin="round"/>
+              <path d="M214 270v-78h72v78" fill="#ff765f" stroke="#231942" stroke-width="8"/>
+              <path d="M149 144h45v43h-45zM305 144h45v43h-45z" fill="#8bd7ed" stroke="#231942" stroke-width="8"/>
+              <circle cx="250" cy="103" r="31" fill="#fffaf0" stroke="#231942" stroke-width="8"/>
+              <path d="M250 85v23l15 10" fill="none" stroke="#6c4bd8" stroke-width="8" stroke-linecap="round"/>
+              <g transform="rotate(-10 73 229)">
+                <path d="M29 198h86v52H29z" fill="#6c4bd8" stroke="#231942" stroke-width="7"/>
+                <path d="M48 198v52" stroke="#fffaf0" stroke-width="5"/>
+              </g>
+              <g transform="rotate(9 428 222)">
+                <path d="M390 194h77v49h-77z" fill="#ff765f" stroke="#231942" stroke-width="7"/>
+                <path d="M409 194v49" stroke="#fffaf0" stroke-width="5"/>
+              </g>
+            </svg>
+          </div>
+          <div class="card-body">
+            <p class="card-number">Hra 06</p>
+            <h3>Škola</h3>
+            <a class="play-button" href="TwineStories2026/Skola.html">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6a1 1 0 0 0 1.53.85l10.5-6.8a1 1 0 0 0 0-1.7L9.53 4.35A1 1 0 0 0 8 5.2Z"/></svg>
+              Zahrát si online
+            </a>
+          </div>
+        </article>
+
+        <article class="game-card">
+          <div class="cover">
+            <img src="TwineStories2026/Vrazda/vr-01.jpg" alt="Kresba tajemného domu, ilustrace k detektivní hře Vražda" loading="lazy">
+          </div>
+          <div class="card-body">
+            <p class="card-number">Hra 07</p>
+            <h3>Vražda</h3>
+            <a class="play-button" href="TwineStories2026/Vrazda.html">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6a1 1 0 0 0 1.53.85l10.5-6.8a1 1 0 0 0 0-1.7L9.53 4.35A1 1 0 0 0 8 5.2Z"/></svg>
+              Zahrát si online
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <p><strong>Škola Jasmína · 2026</strong><br>Hry vytvořené s fantazií, odvahou a spoustou klikání.</p>
+      <p class="footer-note">Workshop s Honzou Jánským<br><a href="https://www.skolajasmina.cz/" target="_blank" rel="noopener noreferrer">Škola Jasmína, Plzeň</a></p>
+    </div>
+  </footer>
+</body>
+</html>
