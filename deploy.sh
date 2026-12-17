@@ -46,8 +46,7 @@ if [[ "${SKIP_CERTBOT:-0}" != "1" ]]; then
     --register-unsafely-without-email \
     --keep-until-expiring \
     --deploy-hook "systemctl reload apache2" \
-    -d "${DOMAIN}" \
-    -d "www.${DOMAIN}"
+    -d "${DOMAIN}"
 
   apache2ctl configtest
   systemctl reload apache2
