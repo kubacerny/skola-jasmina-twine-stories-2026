@@ -18,11 +18,6 @@ if [[ ! -d "${REPOSITORY_DIR}" || ! -f "${SOURCE_CONFIG}" ]]; then
   exit 1
 fi
 
-if [[ "${SKIP_CERTBOT:-0}" != "1" && -z "${CERTBOT_EMAIL:-}" ]]; then
-  echo "Nastavte CERTBOT_EMAIL, nebo použijte SKIP_CERTBOT=1." >&2
-  exit 1
-fi
-
 if ! command -v apt-get >/dev/null 2>&1; then
   echo "Skript vyžaduje systém založený na Debianu nebo Ubuntu." >&2
   exit 1
@@ -30,7 +25,7 @@ fi
 
 export DEBIAN_FRONTEND=noninteractive
 apt-get update
-apt-get install -y apache2 certbot
+apt-get install -y apache2 certbot python3-certbot-apache
 
 a2enmod rewrite headers expires ssl
 install -o root -g root -m 0644 "${SOURCE_CONFIG}" "/etc/apache2/sites-available/${SITE}"
@@ -45,12 +40,11 @@ apache2ctl configtest
 systemctl reload apache2
 
 if [[ "${SKIP_CERTBOT:-0}" != "1" ]]; then
-  certbot certonly --webroot \
+  certbot certonly --apache \
     --non-interactive \
     --agree-tos \
+    --register-unsafely-without-email \
     --keep-until-expiring \
-    --email "${CERTBOT_EMAIL}" \
-    --webroot-path "${REPOSITORY_DIR}" \
     --deploy-hook "systemctl reload apache2" \
     -d "${DOMAIN}" \
     -d "www.${DOMAIN}"

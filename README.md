@@ -32,7 +32,6 @@ Po úpravách HTML stačí obnovit stránku v prohlížeči. Server zastavíte p
   `twinestories2026.skolajasmina.cz` a
   `www.twinestories2026.skolajasmina.cz`
 - otevřené porty 80 a 443
-- e-mail pro registraci certifikátu Let's Encrypt
 
 ## První nasazení
 
@@ -47,11 +46,12 @@ Jako root spusťte:
 ```bash
 cd /srv/www/skola-jasmina-twine-stories-2026
 chmod +x deploy.sh
-CERTBOT_EMAIL="vas-email@example.cz" ./deploy.sh
+./deploy.sh
 ```
 
-Skript nainstaluje Apache 2 a Certbot, aktivuje potřebné moduly, nainstaluje
-virtuální host, nastaví oprávnění souborů a získá HTTPS certifikát přes Certbot.
+Skript nainstaluje Apache 2, Certbot včetně Apache pluginu, aktivuje potřebné
+moduly, nainstaluje virtuální host, nastaví oprávnění souborů a přes Apache
+plugin získá HTTPS certifikát. Cestu k dokumentům Certbotu určovat nemusíte.
 Znovu použít jej lze přímo stejným příkazem.
 
 Před spuštěním Certbotu musí DNS obou názvů směřovat na tento server.
@@ -72,7 +72,7 @@ Při dalších nasazeních aktualizujte checkout a znovu spusťte skript:
 ```bash
 cd /srv/www/skola-jasmina-twine-stories-2026
 git pull --ff-only
-CERTBOT_EMAIL="vas-email@example.cz" ./deploy.sh
+./deploy.sh
 ```
 
 Konfigurace Apache je ve
